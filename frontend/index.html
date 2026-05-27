@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Jinder | Jobs and Grants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f3f4f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; }
+        .hero { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); box-sizing: border-box; }
+        .hero-left { display: flex; align-items: center; gap: 1rem; }
+        .hero-title { font-size: 1.5rem; font-weight: bold; color: #0B3B66; margin: 0; cursor: pointer; }
+        .hero-right { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-icon { width: 24px; height: 24px; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; }
+        .nav-icon:hover { opacity: 1; }
+        .icon-wrapper { position: relative; }
+        .notif-dropdown { display: none; position: absolute; right: 0; top: 30px; background: #0B3B66; color:white; border: 1px solid #ddd; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 200px; z-index: 100; border-radius: 8px; padding: 0.5rem; }
+        .notif-dropdown.show { display: block; }
+        .notif-dropdown li { padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; list-style: none; }
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 900; display: none; }
+        #overlay.show { display: block; }
+        #sidebar { position: fixed; top: 0; right: 0; width: 250px; height: 100%; background: #0B3B66; box-shadow: -2px 0 5px rgba(0,0,0,0.1); z-index: 1000; padding: 1rem; transition: transform 0.3s ease; display: none; color: white; }
+        #sidebar.open { display: block; }
+        .side-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1rem; }
+        .side-links { list-style: none; padding: 0; }
+        .side-links li a { display: block; padding: 0.75rem 0; color: white; text-decoration: none; font-weight: 500; }
+        .page-auth { display: flex; justify-content: center; padding-top: 3rem; padding-bottom: 3rem; }
+        .auth-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; max-width: 400px; }
+        .auth-label { display: block; margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+        .auth-input { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .auth-button { width: 100%; padding: 0.75rem; background-color: #0B3B66; color: white; border: none; border-radius: 6px; margin-top: 1.5rem; cursor: pointer; font-weight: bold; }
+        .auth-button:hover { background-color: #0B3B66; }
+        .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+        .linkbtn { background: none; border: none; color: #0B3B66; cursor: pointer; text-decoration: underline; font-size: 1rem; }
+        .search-container { max-width: 800px; margin: 2rem auto; padding: 1rem; text-align: center; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 2rem; justify-content: center; }
+        .search-input { width: 60%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .job-card { background: white; border: 1px solid #e5e7eb; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; text-align: left; }
+        .dropzone { border: 2px dashed #ccc; padding: 2rem; text-align: center; border-radius: 8px; cursor: pointer; margin-top: 1rem; color: #666; }
+        .view-section { display: none; } 
+        .view-section.active { display: block; }
+        .logo { height: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-left">
+            <h1 class="hero-title" onclick="navigateTo('home')">JINDER</h1>
+            <img src="/static/logo.png" alt="Logo" onclick="navigateTo('home')" class="logo" alt="Logo"/>
+        </div>
+        <div class="hero-right">
+            <div class="icon-wrapper">
+                <img src="/static/notif.png" class="nav-icon" id="notificon" alt="Notifications"/>
+                <div class="notif-dropdown" id="notifdrop"><ul><li>Matches:</li></ul></div>
+            </div>
+            <div class="icon-wrapper">
+                <img src="/static/profile.png" class="nav-icon" id="profileIcon" alt="Profile">
+            </div>
+            <div class="icon-wrapper">
+                <img src="/static/case.png" alt="My Jobs" class="nav-icon" id="myjobsIcon">
+            </div>
+            <div class="icon-wrapper">
+                <img src="/static/more.png" class="nav-icon" id="moreIcon" alt="More"/>
+            </div>
+        </div>
+    </div>
+    <div id="overlay"></div>
+    <nav id="sidebar">
+        <div class="side-head"><span id="side-title">Menu</span><button id="side-close" style="background:none; border:none; color:white; font-size:24px;">&times;</button></div>
+        <ul class="side-links">
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('profile')">Profile</a></li>
+            <li><a href="#" onclick="navigateTo('myjobs')">My Jobs</a></li>
+            <li id="loginside"><a href="#" onclick="navigateTo('login')">Login</a></li>
+            <li id="logoutside" style="display:none;"><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+    </nav>
+    <div id="view-home" class="view-section active">
+        <div class="search-container">
+            <h1>Job Browser</h1>
+            <div class="search-bar"><input id="search" class="search-input" placeholder="Search..."/><button id="searchBtn" class="auth-button" style="width: auto; margin:0;">Search</button></div>
+            <div id="jobs"><p>Loading jobs...</p></div>
+        </div>
+    </div>
+    <div id="view-login" class="view-section">
+        <div class="page-auth">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <label class="auth-label">Email</label><input id="login-email" type="email" class="auth-input"/>
+                <label class="auth-label">Password</label><input id="login-password" type="password" class="auth-input"/>
+                <button id="loginbtn" class="auth-button">Login</button>
+                <p id="loginmessage" style="color:blueviolet;"></p>
+                <p>Not a user? <button id="registerLinkBtn" class="linkbtn">Register</button></p>
+            </div>
+        </div>
+    </div>
+    <div id="view-register" class="view-section">
+        <div class="page-auth">
+            <div class="auth-card">
+                <h2>Register</h2>
+                <label class="auth-label">Email</label><input id="reg-email" type="email" class="auth-input"/>
+                <label class="auth-label">Password</label><input id="reg-password" type="password" class="auth-input"/>
+                <label class="auth-label">Title</label><input id="reg-title" type="text" class="auth-input"/>
+                <label class="auth-label">Location</label><input id="reg-location" type="text" class="auth-input"/>
+                <div class="checkbox-row"><input type="checkbox" id="reg-remote"/><label>Remote?</label></div>
+                <button id="registerbtn" class="auth-button">Register</button>
+                <p id="registermessage" style="color:blueviolet;"></p>
+                <p><button class="linkbtn" id="loginLink">Login</button></p>
+            </div>
+        </div>
+    </div>
+    <div id="view-profile" class="view-section">
+        <div class="page-auth">
+            <div class="auth-card">
+                <h2>Profile</h2>
+                <div id="profile-info"></div>
+                <label class="auth-label">Title</label><input id="profile-title" type="text" class="auth-input"/>
+                <label class="auth-label">Location</label><input id="profile-location" type="text" class="auth-input"/>
+                <div class="checkbox-row"><input type="checkbox" id="profile-remote"/><label>Remote</label></div>
+                <button id="saveProfile" class="auth-button">Save</button>
+                <hr style="margin: 1rem 0; border-top: 1px solid #ddd;"/>
+                <h3>Resume Match</h3>
+                <div id="resume-dropzone" class="dropzone"><p>Click to upload PDF</p></div>
+                <input type="file" id="resume-input" style="display:none" accept="application/pdf"/>
+                <p id="resume-filename" style="font-size:0.8rem;"></p>
+                <button id="matchResume" class="auth-button">Match</button>
+                <p id="resumemessage"></p>
+                <div id="match-results"></div>
+            </div>
+        </div>
+    </div>
+    <div id="view-myjobs" class="view-section">
+        <div class="page-auth">
+            <div class="auth-card">
+                <h2>My Jobs</h2>
+                <h3>Saved</h3><div id="saved-jobs"></div>
+                <h3>Recommended</h3><div id="recommended-jobs"></div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

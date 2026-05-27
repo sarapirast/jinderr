@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>My Jobs | Jinder</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div id="header-cont"></div>
+    <script src="/header.js"></script>
+
+    <div class="page-auth">
+        <div class="auth-card">
+            <h2>My Jobs</h2>
+            <p>Saved jobs and recommendations tailored to you.</p>
+
+            <p id="myjobsmessage"></p>
+
+            <h3>Saved Jobs</h3>
+            <div id="saved-jobs" class="jobs-list">
+                <!-- filled by myjobs.js -->
+            </div>
+
+            <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e5e7eb;"/>
+
+            <h3>Recommended For You</h3>
+            <div id="recommended-jobs" class="jobs-list">
+                <!-- filled by myjobs.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/myjobs.js"></script>
+</body>
+</html>

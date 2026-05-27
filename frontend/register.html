@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Register | Jinder</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div id="header-cont"></div>
+    <script src="/header.js"></script>
+
+    <div class="page-auth">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p>Join Jinder</p>
+
+            <label class="auth-label">Email</label>
+            <input id="email" type="email" class="auth-input" placeholder="Enter email"/>
+
+            <label class="auth-label">Password</label>
+            <input id="password" type="password" class="auth-input" placeholder="Create password"/>
+            <label for="password2" class="auth-label">Confirm Password</label>
+            <input id="password2" type="password" class="auth-input" placeholder="Confirm your password"/>
+
+            <label class="auth-label">Title</label>
+            <input id="title" type="text" class="auth-input" placeholder="e.g., Software Engineer"/>
+
+            <label class="auth-label">Location</label>
+            <input id="location" type="text" class="auth-input" placeholder="e.g., New York"/>
+
+            <label for="auth-label">Remote Preference</label>
+            <div class="checkbox-row">
+                <input type="checkbox" id="remote"/>
+                <label for="remote" class="checkbox-label">Open to Remote Jobs</label>
+            </div>
+
+            <button id="registerbtn" class="auth-button">Register</button>
+            <p id="registermessage" style="color:blueviolet;"></p>
+
+            <p class="register-text">
+                Already have an account?
+                <button class="linkbtn" id="loginLink">Login</button>
+            </p>
+        </div>
+    </div>
+
+    <script src="/register.js"></script>
+</body>
+</html>

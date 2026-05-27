@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Profile | Jinder</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div id="header-cont"></div>
+    <script src="/header.js"></script>
+
+    <div class="page-auth">
+        <div class="auth-card">
+            <h2>Your Profile</h2>
+            <p>upload a resume for matches.</p>
+
+            <div id="profile-info">
+            </div>
+
+            <label class="auth-label">Preferred Title</label>
+            <input id="profile-title" type="text" class="auth-input" placeholder="e.g., Software Engineer"/>
+
+            <label class="auth-label">Preferred Location</label>
+            <input id="profile-location" type="text" class="auth-input" placeholder="e.g., New York"/>
+
+            <label class="auth-label">Remote Preference</label>
+            <div class="checkbox-row">
+                <input type="checkbox" id="profile-remote"/>
+                <label for="profile-remote" class="checkbox-label">Open to remote jobs</label>
+            </div>
+
+            <button id="saveProfile" class="auth-button">Save Profile</button>
+            <p id="profilemessage"></p>
+
+            <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e5e7eb;"/>
+
+            <h3>Resume Dropbox</h3>
+            <p class="auth-label">Upload a PDF resume to get top matches from the matcher.</p>
+
+            <input
+                type="file"
+                id="resume-input"
+                accept="application/pdf"
+                style="display:none"
+            />
+
+
+            <div id="resume-dropzone" class="dropzone">
+                <p id="resume-text">Drag &amp; drop your resume here, or click to browse</p>
+                <p class="hint">PDF only</p>
+            </div>
+
+            <p id="resume-filename" class="small-text"></p>
+            <button id="matchResume" class="auth-button">Match Jobs from Resume</button>
+            <p id="resumemessage"></p>
+
+            <div id="match-results"></div>
+        </div>
+    </div>
+
+    <script src="/profile.js"></script>
+</body>
+</html>

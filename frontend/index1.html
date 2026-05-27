@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Jinder | Jobs and Grants</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="header-cont"></div>
+        <script src="header.js"></script>
+        <div class="page">
+            <div id="login-sec">
+                <h2>Sign in</h2>
+                <input id="email" type="text" placeholder="Email"><br><br>
+                <input id="password" type="password" placeholder="Password"><br><br>
+                <button id="loginbtn">Login</button>
+                <p id="loginmessage" style="color:blueviolet;"></p>
+
+                <p class="register-text">
+                    Not an user?
+                    <button id="registerBtn" type="button">Click to register</button>
+                </p>
+            </div>
+
+            <div class="search" id="app">
+                <h1>Job Browser</h1>
+                <input id="search" placeholder="search"/>
+                <button id="searchBtn">Search</button>
+                <div id="jobs"></div>
+            </div>
+        </div>
+
+        <script>
+            const api_url = "/jobs";
+            let all = [];
+
+            const user_email = "";
+            const user_pass = "";
+
+            let isloggedin= false;
+
+            document.getElementById("loginbtn").addEventListener("click", () => {
+                const email = document.getElementById("email").value;
+                const pass = document.getElementById("password").value;
+                if (email === user_email && pass === user_pass) {
+                    isloggedin= true;
+                    document.getElementById("login-sec").style.display = "none";
+                    document.getElementById("app").style.display = "block";
+                    load();
+                } else {
+                    document.getElementById("loginmessage").innerText = "Invalid email or password";
+                }
+            });
+
+            document.getElementById("registerBtn").addEventListener("click", () => {
+                alert("Registration page coming soon!");
+            });
+
+            async function load() {
+                const res = await fetch(api_url);
+                const data = await res.json();
+                all = data.jobs || [];
+                show(all);
+            }
+
+            function show(jobs) {
+                const container = document.getElementById("jobs");
+                if (!jobs || jobs.length === 0) {
+                    container.innerHTML = "<p>No jobs found</p>";
+                    return;
+                }
+                let table = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Apply</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                table += jobs.map(job => `
+                    <tr>
+                        <td>${job.title}</td>
+                        <td>${job.company_name}</td>
+                        <td>${job.location}</td>
+                        <td>${job.description}</td>
+                        <td><a href="${job.apply_url}" target="_blank">Apply</a></td>
+                    </tr>
+                `).join('');
+                table += `</tbody></table>`;
+                container.innerHTML = table;
+            }
+
+            document.getElementById("searchBtn").addEventListener("click", () => {
+                const q = document.getElementById("search").value.toLowerCase();
+                if (!q) { show(all); return; }
+                const filtered = all.filter(job =>
+                    (job.title || "").toLowerCase().includes(q) ||
+                    (job.company_name || "").toLowerCase().includes(q) ||
+                    (job.location || "").toLowerCase().includes(q)
+                );
+                show(filtered);
+            });
+
+
+
+
+
+        </script>
+    </body>
+</html>
